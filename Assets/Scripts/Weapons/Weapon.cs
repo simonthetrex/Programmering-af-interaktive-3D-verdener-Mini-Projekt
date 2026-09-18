@@ -90,6 +90,11 @@ public class Weapon : MonoBehaviour
         {
             Damageable target = hit.collider.GetComponentInParent<Damageable>();
 
+            if (target == null)
+            {
+                target = hit.collider.transform.root.GetComponentInChildren<Damageable>();
+            }
+
             if (target != null)
             {
                 target.TakeDamage(damage);
@@ -126,6 +131,11 @@ public class Weapon : MonoBehaviour
             hitLayers))
         {
             Damageable target = hit.collider.GetComponentInParent<Damageable>();
+
+            if (target == null)
+            {
+                target = hit.collider.transform.root.GetComponentInChildren<Damageable>();
+            }
 
             if (target != null)
             {
