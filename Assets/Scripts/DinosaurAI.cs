@@ -15,14 +15,22 @@ public class DinosaurAI : MonoBehaviour
 
     [Header("Wandering")]
     public float wanderRadius = 15f;
-    public float minIdleTime = 2f;
-    public float maxIdleTime = 5f;
+    public float idleTime = 3f;
+    public float walkTime = 5f;
 
     [Header("Chasing")]
     public float losePlayerTime = 3f;
 
-    private bool chasingPlayer = false;
-    private float idleTimer;
+    private enum State
+    {
+        Idle,
+        Wandering,
+        Chasing
+    }
+
+    private State currentState;
+
+    private float stateTimer;
     private float lostPlayerTimer;
 
     private void Start()
@@ -33,7 +41,7 @@ public class DinosaurAI : MonoBehaviour
         if (animator == null)
             animator = GetComponent<Animator>();
 
-        idleTimer = Random.Range(minIdleTime, maxIdleTime);
+        ChangeState(State.Idle);
     }
 
     private void Update()
@@ -41,33 +49,185 @@ public class DinosaurAI : MonoBehaviour
         if (player == null)
             return;
 
-        if (CanSeePlayer())
+        switch (currentState)
         {
-            StartChasing();
-        }
-        else if (chasingPlayer)
-        {
-            ContinueChasingOrSearch();
-        }
-        else
-        {
-            Wander();
+            case State.Idle:
+                UpdateIdle();
+                break;
+
+            case State.Wandering:
+                UpdateWandering();
+                break;
+
+            case State.Chasing:
+                UpdateChasing();
+                break;
         }
 
         UpdateAnimation();
     }
 
+    // =========================
+    // IDLE
+    // =========================
+
+    private void UpdateIdle()
+    {
+        agent.isStopped = true;
+
+        stateTimer -= Time.deltaTime;
+
+        // If we see the player, chase them
+        if (CanSeePlayer())
+        {
+            ChangeState(State.Chasing);
+            return;
+        }
+
+        // Finished idling
+        if (stateTimer <= 0f)
+        {
+            ChangeState(State.Wandering);
+        }
+    }
+
+    // =========================
+    // WANDERING
+    // =========================
+
+    private void UpdateWandering()
+    {
+        // If we see the player, chase them
+        if (CanSeePlayer())
+        {
+            ChangeState(State.Chasing);
+            return;
+        }
+
+        agent.isStopped = false;
+
+        // If we reached our destination
+        if (!agent.pathPending &&
+            agent.remainingDistance <= agent.stoppingDistance + 0.2f)
+        {
+            ChangeState(State.Idle);
+        }
+    }
+
+    // =========================
+    // CHASING
+    // =========================
+
+    private void UpdateChasing()
+    {
+        if (CanSeePlayer())
+        {
+            lostPlayerTimer = 0f;
+
+            agent.isStopped = false;
+            agent.SetDestination(player.position);
+        }
+        else
+        {
+            lostPlayerTimer += Time.deltaTime;
+
+            if (lostPlayerTimer >= losePlayerTime)
+            {
+                ChangeState(State.Idle);
+            }
+        }
+    }
+
+    // =========================
+    // CHANGE STATE
+    // =========================
+
+    private void ChangeState(State newState)
+    {
+        currentState = newState;
+
+        switch (newState)
+        {
+            case State.Idle:
+
+                agent.isStopped = true;
+
+                stateTimer = idleTime;
+
+                break;
+
+            case State.Wandering:
+
+                agent.isStopped = false;
+
+                ChooseRandomDestination();
+
+                break;
+
+            case State.Chasing:
+
+                agent.isStopped = false;
+
+                lostPlayerTimer = 0f;
+
+                agent.SetDestination(player.position);
+
+                break;
+        }
+    }
+
+    // =========================
+    // WANDER DESTINATION
+    // =========================
+
+    private void ChooseRandomDestination()
+    {
+        Vector3 randomDirection =
+            Random.insideUnitSphere * wanderRadius;
+
+        randomDirection += transform.position;
+
+        if (NavMesh.SamplePosition(
+            randomDirection,
+            out NavMeshHit hit,
+            wanderRadius,
+            NavMesh.AllAreas))
+        {
+            agent.SetDestination(hit.position);
+        }
+        else
+        {
+            // If we couldn't find a valid point,
+            // try again after a short idle.
+            ChangeState(State.Idle);
+        }
+    }
+
+    // =========================
+    // VISION
+    // =========================
+
     private bool CanSeePlayer()
     {
-        Vector3 directionToPlayer = player.position - transform.position;
+        Vector3 eyePosition =
+            transform.position + Vector3.up * 1.5f;
 
-        float distanceToPlayer = directionToPlayer.magnitude;
+        Vector3 playerPosition =
+            player.position + Vector3.up * 1f;
 
+        Vector3 directionToPlayer =
+            playerPosition - eyePosition;
+
+        float distanceToPlayer =
+            directionToPlayer.magnitude;
+
+        // Too far away
         if (distanceToPlayer > sightRange)
             return false;
 
         directionToPlayer.Normalize();
 
+        // Check field of view
         float angle = Vector3.Angle(
             transform.forward,
             directionToPlayer
@@ -76,15 +236,10 @@ public class DinosaurAI : MonoBehaviour
         if (angle > fieldOfView / 2f)
             return false;
 
-        Vector3 eyePosition = transform.position + Vector3.up * 1.5f;
-
-        Vector3 playerPosition = player.position + Vector3.up * 1f;
-
-        Vector3 rayDirection = playerPosition - eyePosition;
-
+        // Check for walls/obstacles
         if (Physics.Raycast(
             eyePosition,
-            rayDirection.normalized,
+            directionToPlayer,
             out RaycastHit hit,
             sightRange,
             visionLayers))
@@ -99,69 +254,9 @@ public class DinosaurAI : MonoBehaviour
         return false;
     }
 
-    private void StartChasing()
-    {
-        chasingPlayer = true;
-        lostPlayerTimer = 0f;
-
-        agent.isStopped = false;
-        agent.SetDestination(player.position);
-    }
-
-    private void ContinueChasingOrSearch()
-    {
-        lostPlayerTimer += Time.deltaTime;
-
-        if (lostPlayerTimer < losePlayerTime)
-        {
-            agent.isStopped = false;
-            agent.SetDestination(player.position);
-        }
-        else
-        {
-            chasingPlayer = false;
-            lostPlayerTimer = 0f;
-
-            idleTimer = Random.Range(
-                minIdleTime,
-                maxIdleTime
-            );
-        }
-    }
-
-    private void Wander()
-    {
-        if (idleTimer > 0f)
-        {
-            idleTimer -= Time.deltaTime;
-
-            agent.isStopped = true;
-            return;
-        }
-
-        if (!agent.hasPath || agent.remainingDistance <= 0.5f)
-        {
-            Vector3 randomDirection =
-                Random.insideUnitSphere * wanderRadius;
-
-            randomDirection += transform.position;
-
-            if (NavMesh.SamplePosition(
-                randomDirection,
-                out NavMeshHit hit,
-                wanderRadius,
-                NavMesh.AllAreas))
-            {
-                agent.SetDestination(hit.position);
-                agent.isStopped = false;
-            }
-
-            idleTimer = Random.Range(
-                minIdleTime,
-                maxIdleTime
-            );
-        }
-    }
+    // =========================
+    // ANIMATION
+    // =========================
 
     private void UpdateAnimation()
     {
@@ -170,8 +265,15 @@ public class DinosaurAI : MonoBehaviour
 
         float speed = agent.velocity.magnitude;
 
-        animator.SetFloat("Speed", speed);
+        animator.SetFloat(
+            "Speed",
+            speed
+        );
     }
+
+    // =========================
+    // DEBUG
+    // =========================
 
     private void OnDrawGizmosSelected()
     {
