@@ -5,10 +5,12 @@ public class Weapon : MonoBehaviour
     public enum WeaponType
     {
         Knife,
+        Bow,
         Pistol,
-        Shotgun,
-        Bow
+        Shotgun
     }
+
+    public int maxAmmo = 50;
 
     [Header("Weapon")]
     public WeaponType weaponType;
@@ -158,5 +160,15 @@ public class Weapon : MonoBehaviour
     public int GetAmmo()
     {
         return ammo;
+    }
+
+    public void AddAmmo(int amount)
+    {
+        ammo += amount;
+
+        if (ammo > maxAmmo)
+        {
+            ammo = maxAmmo;
+        }
     }
 }

@@ -9,7 +9,10 @@ public class WeaponManager : MonoBehaviour
 
     private void Start()
     {
-        SelectWeapon(0);
+        if (weapons != null && weapons.Length > 0)
+        {
+            SelectWeapon(0);
+        }
     }
 
     private void Update()
@@ -42,12 +45,15 @@ public class WeaponManager : MonoBehaviour
 
     public void SelectWeapon(int weaponIndex)
     {
-        if (weaponIndex < 0 || weaponIndex >= weapons.Length)
+        if (weapons == null || weaponIndex < 0 || weaponIndex >= weapons.Length)
             return;
 
         for (int i = 0; i < weapons.Length; i++)
         {
-            weapons[i].gameObject.SetActive(i == weaponIndex);
+            if (weapons[i] != null)
+            {
+                weapons[i].gameObject.SetActive(i == weaponIndex);
+            }
         }
 
         currentWeapon = weaponIndex;
@@ -55,11 +61,30 @@ public class WeaponManager : MonoBehaviour
 
     public Weapon GetCurrentWeapon()
     {
+        if (weapons == null || currentWeapon < 0 || currentWeapon >= weapons.Length)
+            return null;
+
         return weapons[currentWeapon];
     }
 
     public int GetCurrentWeaponIndex()
     {
         return currentWeapon;
+    }
+
+    public Weapon GetWeapon(Weapon.WeaponType type)
+    {
+        if (weapons == null)
+            return null;
+
+        foreach (Weapon weapon in weapons)
+        {
+            if (weapon != null && weapon.weaponType == type)
+            {
+                return weapon;
+            }
+        }
+
+        return null;
     }
 }

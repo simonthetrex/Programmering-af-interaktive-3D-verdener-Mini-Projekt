@@ -1,5 +1,5 @@
-using TMPro;
 using UnityEngine;
+using TMPro;
 
 public class AmmoUI : MonoBehaviour
 {
@@ -11,18 +11,19 @@ public class AmmoUI : MonoBehaviour
         if (weaponManager == null || ammoText == null)
             return;
 
-        Weapon weapon = weaponManager.GetCurrentWeapon();
+        Weapon currentWeapon = weaponManager.GetCurrentWeapon();
 
-        if (weapon == null)
+        if (currentWeapon == null)
             return;
 
-        if (weapon.weaponType == Weapon.WeaponType.Knife)
+        if (currentWeapon.weaponType == Weapon.WeaponType.Knife)
         {
-            ammoText.text = "∞";
+            ammoText.text = "";
+            return;
         }
-        else
-        {
-            ammoText.text = weapon.GetAmmo().ToString();
-        }
+
+        ammoText.text =
+            "AMMO: " +
+            currentWeapon.ammo;
     }
 }

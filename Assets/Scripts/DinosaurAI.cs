@@ -226,13 +226,11 @@ public class DinosaurAI : MonoBehaviour
 
     private void DamagePlayer()
     {
-        Damageable playerDamageable =
-            player.GetComponentInParent<Damageable>();
+        PlayerHealth playerHealth =
+            player.GetComponentInParent<PlayerHealth>();
 
-        if (playerDamageable != null)
-        {
-            playerDamageable.TakeDamage(attackDamage);
-        }
+        if (playerHealth != null)
+            playerHealth.TakeDamage(attackDamage);
     }
 
     // =========================
