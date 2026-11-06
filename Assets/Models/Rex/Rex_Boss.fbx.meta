@@ -3,7 +3,12 @@ guid: 3361f735c9b6897449ec5010265dca2f
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RexMat
+    second: {fileID: 2100000, guid: 6ae044dffcd6a48428b2ff4fd75461f1, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

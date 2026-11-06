@@ -3,7 +3,12 @@ guid: 76df8cc575df8e3469b2ca812c665ef3
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MicroraptorMat
+    second: {fileID: 2100000, guid: 4825fab936e73f54eab63c625ffec43d, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
