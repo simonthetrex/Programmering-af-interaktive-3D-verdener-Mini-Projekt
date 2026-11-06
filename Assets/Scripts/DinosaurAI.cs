@@ -272,8 +272,8 @@ public class DinosaurAI : MonoBehaviour
 
                 agent.SetDestination(player.position);
 
-                // Don't do anything with the roar yet.
-                // We'll add it properly later.
+                if (audioSource != null && roarSound != null)
+                    audioSource.PlayOneShot(roarSound);
 
                 break;
         }
