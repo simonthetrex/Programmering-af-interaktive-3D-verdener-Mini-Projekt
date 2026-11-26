@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 namespace StarterAssets
 {
 	[RequireComponent(typeof(CharacterController))]
+	[RequireComponent(typeof(AudioSource))]
 #if ENABLE_INPUT_SYSTEM
 	[RequireComponent(typeof(PlayerInput))]
 #endif
@@ -32,6 +33,12 @@ namespace StarterAssets
 		public float JumpTimeout = 0.1f;
 		[Tooltip("Time required to pass before entering the fall state. Useful for walking down stairs")]
 		public float FallTimeout = 0.15f;
+
+		[Header("Audio")]
+		public AudioClip JumpAudioClip;
+		public AudioClip FootstepAudioClip;
+		[Min(0.05f)] public float FootstepInterval = 0.5f;
+		[Range(0.0f, 0.25f)] public float AudioPitchVariation = 0.1f;
 
 		[Header("Player Grounded")]
 		[Tooltip("If the character is grounded or not. Not part of the CharacterController built in grounded check")]
@@ -71,6 +78,8 @@ namespace StarterAssets
 		private CharacterController _controller;
 		private StarterAssetsInputs _input;
 		private GameObject _mainCamera;
+		private AudioSource _audioSource;
+		private float _footstepTimer;
 
 		private const float _threshold = 0.01f;
 
@@ -88,6 +97,12 @@ namespace StarterAssets
 
 		private void Awake()
 		{
+			_audioSource = GetComponent<AudioSource>();
+			if (_audioSource == null)
+			{
+				_audioSource = gameObject.AddComponent<AudioSource>();
+			}
+
 			// get a reference to our main camera
 			if (_mainCamera == null)
 			{
@@ -115,6 +130,7 @@ namespace StarterAssets
 			JumpAndGravity();
 			GroundedCheck();
 			Move();
+			PlayFootsteps();
 		}
 
 		private void LateUpdate()
@@ -198,6 +214,43 @@ namespace StarterAssets
 			_controller.Move(inputDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
 		}
 
+		private void PlayFootsteps()
+		{
+			if (!Grounded || FootstepAudioClip == null)
+			{
+				_footstepTimer = 0f;
+				return;
+			}
+
+			Vector3 horizontalVelocity = _controller.velocity;
+			horizontalVelocity.y = 0f;
+			float horizontalSpeed = horizontalVelocity.magnitude;
+			if (horizontalSpeed <= _threshold)
+			{
+				_footstepTimer = 0f;
+				return;
+			}
+
+			float speedFactor = Mathf.Clamp(horizontalSpeed / Mathf.Max(MoveSpeed, _threshold), 0.75f, 1.5f);
+			_footstepTimer -= Time.deltaTime;
+			if (_footstepTimer <= 0f)
+			{
+				PlayMovementSound(FootstepAudioClip, speedFactor);
+				_footstepTimer = FootstepInterval / speedFactor;
+			}
+		}
+
+		private void PlayMovementSound(AudioClip clip, float speedFactor = 1f)
+		{
+			if (clip == null)
+			{
+				return;
+			}
+
+			_audioSource.pitch = Mathf.Max(0.1f, speedFactor + Random.Range(-AudioPitchVariation, AudioPitchVariation));
+			_audioSource.PlayOneShot(clip);
+		}
+
 		private void JumpAndGravity()
 		{
 			if (Grounded)
@@ -216,6 +269,7 @@ namespace StarterAssets
 				{
 					// the square root of H * -2 * G = how much velocity needed to reach desired height
 					_verticalVelocity = Mathf.Sqrt(JumpHeight * -2f * Gravity);
+					PlayMovementSound(JumpAudioClip);
 				}
 
 				// jump timeout

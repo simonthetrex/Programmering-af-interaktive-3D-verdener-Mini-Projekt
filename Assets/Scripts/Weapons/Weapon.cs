@@ -33,6 +33,9 @@ public class Weapon : MonoBehaviour
     public Transform muzzle;
     public WeaponEffects effects;
 
+    [Header("Audio")]
+    public AudioClip fireSound;
+
     private float nextFireTime = 0f;
 
     private void OnEnable()
@@ -57,6 +60,8 @@ public class Weapon : MonoBehaviour
         if (weaponType != WeaponType.Knife)
             ammo--;
 
+        PlayFireSound();
+
         if (weaponType == WeaponType.Knife)
         {
             FireKnife();
@@ -64,6 +69,15 @@ public class Weapon : MonoBehaviour
         else
         {
             FireGun();
+        }
+    }
+
+    private void PlayFireSound()
+    {
+        if (fireSound != null)
+        {
+            Vector3 soundPosition = muzzle != null ? muzzle.position : transform.position;
+            AudioSource.PlayClipAtPoint(fireSound, soundPosition);
         }
     }
 
