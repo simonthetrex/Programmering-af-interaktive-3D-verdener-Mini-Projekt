@@ -10,6 +10,7 @@ public class Damageable : MonoBehaviour
 
     [Header("Death")]
     public UnityEvent onDeath;
+    public UnityEvent onDamaged = new UnityEvent();
 
     private bool isDead = false;
 
@@ -33,6 +34,8 @@ public class Damageable : MonoBehaviour
             " damage. Health: " +
             health
         );
+
+        onDamaged.Invoke();
 
         if (health <= 0f)
         {

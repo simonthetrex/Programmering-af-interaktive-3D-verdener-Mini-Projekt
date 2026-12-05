@@ -41,8 +41,17 @@ public class TRexBossAI : MonoBehaviour
         animator = GetComponent<Animator>();
         damageable = GetComponent<Damageable>();
 
+        if (damageable != null)
+            damageable.onDamaged.AddListener(OnDamaged);
+
         agent.speed = chaseSpeed;
         agent.isStopped = true;
+    }
+
+    private void OnDamaged()
+    {
+        if (currentState == BossState.Waiting && player != null)
+            StartFight();
     }
 
     private void Update()

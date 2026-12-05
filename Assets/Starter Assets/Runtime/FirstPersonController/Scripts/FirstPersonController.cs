@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using Unity.Cinemachine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -49,10 +50,22 @@ namespace StarterAssets
 		public float GroundedRadius = 0.5f;
 		[Tooltip("What layers the character uses as ground")]
 		public LayerMask GroundLayers;
+		[Range(0.0f, 89.0f)]
+		[Tooltip("Maximum slope angle the character can walk up")]
+		public float MaxWalkableSlope = 45.0f;
 
 		[Header("Cinemachine")]
 		[Tooltip("The follow target set in the Cinemachine Virtual Camera that the camera will follow")]
 		public GameObject CinemachineCameraTarget;
+		[Tooltip("Cinemachine camera whose field of view changes with movement speed. If unset, a child camera is used.")]
+		public CinemachineCamera PlayerCamera;
+		[Range(1.0f, 179.0f)]
+		public float BaseFieldOfView = 40.0f;
+		[Range(1.0f, 179.0f)]
+		public float SprintFieldOfView = 60.0f;
+		[Min(0.0f)]
+		[Tooltip("How quickly the field of view changes, in degrees per second")]
+		public float FieldOfViewChangeSpeed = 30.0f;
 		[Tooltip("How far in degrees can you move the camera up")]
 		public float TopClamp = 90.0f;
 		[Tooltip("How far in degrees can you move the camera down")]
@@ -108,6 +121,11 @@ namespace StarterAssets
 			{
 				_mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
 			}
+
+			if (PlayerCamera == null)
+			{
+				PlayerCamera = GetComponentInChildren<CinemachineCamera>();
+			}
 		}
 
 		private void Start()
@@ -123,6 +141,7 @@ namespace StarterAssets
 			// reset our timeouts on start
 			_jumpTimeoutDelta = JumpTimeout;
 			_fallTimeoutDelta = FallTimeout;
+			_controller.slopeLimit = Mathf.Clamp(MaxWalkableSlope, 0.0f, 89.0f);
 		}
 
 		private void Update()
@@ -136,6 +155,28 @@ namespace StarterAssets
 		private void LateUpdate()
 		{
 			CameraRotation();
+			UpdateFieldOfView();
+		}
+
+		private void UpdateFieldOfView()
+		{
+			if (PlayerCamera == null || _controller == null)
+			{
+				return;
+			}
+
+			Vector3 horizontalVelocity = _controller.velocity;
+			horizontalVelocity.y = 0.0f;
+			float speedRatio = Mathf.Clamp01(horizontalVelocity.magnitude / Mathf.Max(SprintSpeed, _threshold));
+			float targetFieldOfView = Mathf.Lerp(BaseFieldOfView, SprintFieldOfView, speedRatio);
+
+			var lens = PlayerCamera.Lens;
+			lens.FieldOfView = Mathf.MoveTowards(
+				lens.FieldOfView,
+				targetFieldOfView,
+				FieldOfViewChangeSpeed * Time.deltaTime
+			);
+			PlayerCamera.Lens = lens;
 		}
 
 		private void GroundedCheck()
