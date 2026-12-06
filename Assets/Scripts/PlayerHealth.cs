@@ -6,6 +6,8 @@ public class PlayerHealth : MonoBehaviour
     public float maxHealth = 100f;
     public float currentHealth;
 
+    private bool isDead = false;
+
     private void Start()
     {
         currentHealth = maxHealth;
@@ -13,6 +15,10 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
+        // Ignore hits after death (e.g. the T-Rex biting during the slow-down)
+        if (isDead)
+            return;
+
         currentHealth -= damage;
 
         if (currentHealth <= 0f)
@@ -24,6 +30,9 @@ public class PlayerHealth : MonoBehaviour
 
     public void Heal(float amount)
     {
+        if (isDead)
+            return;
+
         currentHealth += amount;
 
         if (currentHealth > maxHealth)
@@ -34,8 +43,16 @@ public class PlayerHealth : MonoBehaviour
 
     private void Die()
     {
+        if (isDead)
+            return;
+
+        isDead = true;
+
         Debug.Log("Player died!");
 
-        // We'll add the actual death/restart system later.
+        if (GameOverScreen.Instance != null)
+            GameOverScreen.Instance.Show();
+        else
+            Debug.LogWarning("PlayerHealth: no GameOverScreen in the scene.");
     }
 }
