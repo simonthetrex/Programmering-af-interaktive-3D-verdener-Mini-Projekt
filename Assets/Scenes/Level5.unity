@@ -862,6 +862,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5666270623563353983, guid: 86be16f76ae64d943b27b9eeddaedd50, type: 3}
+      propertyPath: health
+      value: 1500
+      objectReference: {fileID: 0}
+    - target: {fileID: 5666270623563353983, guid: 86be16f76ae64d943b27b9eeddaedd50, type: 3}
+      propertyPath: maxHealth
+      value: 1500
+      objectReference: {fileID: 0}
     - target: {fileID: 6322543154557996890, guid: 86be16f76ae64d943b27b9eeddaedd50, type: 3}
       propertyPath: m_LocalPosition.x
       value: -46.36
@@ -910,6 +918,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 901667573}
+    - target: {fileID: 8402692536952754640, guid: 86be16f76ae64d943b27b9eeddaedd50, type: 3}
+      propertyPath: finalPlea
+      value: 
+      objectReference: {fileID: 1557506391}
     - target: {fileID: 8402692536952754640, guid: 86be16f76ae64d943b27b9eeddaedd50, type: 3}
       propertyPath: activationRange
       value: 37
@@ -981,6 +993,135 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1908142530272100904, guid: 63f5a917813dac44c91fb1e54d44e309, type: 3}
   m_PrefabInstance: {fileID: 594698293}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &617672078
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 617672080}
+  - component: {fileID: 617672079}
+  m_Layer: 0
+  m_Name: FinalMusic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &617672079
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 617672078}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 342a9bb8c80ba4240826629d099c7d50, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &617672080
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 617672078}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1557506394}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &630552135
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2289,8 +2430,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 1
-  m_Color: {r: 1, g: 0.6917759, b: 0.6396227, a: 1}
-  m_Intensity: 1
+  m_Color: {r: 0.9622642, g: 0.43998513, b: 0.35404047, a: 1}
+  m_Intensity: 0.35
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -2584,6 +2725,216 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6478018c26e42174d9e241c70ec79e9e, type: 3}
+--- !u!1 &1557506390
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1557506394}
+  - component: {fileID: 1557506393}
+  - component: {fileID: 1557506391}
+  m_Layer: 0
+  m_Name: FinalSequence
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1557506391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1557506390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d620731ed1d620c45980ad18a7620360, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TRexFinalPlea
+  slowDownDuration: 2
+  fadeDuration: 1.5
+  charsPerSecond: 40
+  trexPortrait: {fileID: 21300000, guid: 9393d08e10c352c48bc2fddad570d05f, type: 3}
+  pleaMusic: {fileID: 617672079}
+  sfxSource: {fileID: 1557506393}
+  biteClip: {fileID: 8300000, guid: 4b92e1adb2437d14594f0e161845c770, type: 3}
+  gunshotClip: {fileID: 8300000, guid: 23fd706f040272e4fb27389520494469, type: 3}
+  disableOnStart: []
+  font: {fileID: 11400000, guid: f7993478a8e639145bf37483ad33de6d, type: 2}
+  trexName: T-Rex
+  playerName: You
+  pleaLines:
+  - speaker: 
+    text: The giant collapses. Each breath comes slower than the last.
+  - speaker: T-Rex
+    text: Wait... please. Look at me. Look at my eyes.
+  - speaker: T-Rex
+    text: I can smell it on you. Metal, and fear. You are not from here, are you?
+  - speaker: You
+    text: In my time, the birds changed. They turned back into... into you. Billions
+      of them. They almost wiped us out.
+  - speaker: T-Rex
+    text: Then your world is a cruel one. Mine is only warm sun, tall ferns, and
+      the nest.
+  - speaker: T-Rex
+    text: Those eggs are not weapons. They are my children. I have done nothing but
+      be a mother.
+  - speaker: T-Rex
+    text: You are asking me to die for a future I will never see, and never chose.
+  - speaker: T-Rex
+    text: Lower your weapon. Let me live. I will take what is left of my nest far
+      away from you. I swear it.
+  - speaker: 
+    text: Her eyes are wet. The weapon has never felt heavier.
+  spareChoiceText: Lower your weapon. Spare her.
+  killChoiceText: Pull the trigger. End it.
+  spareLines:
+  - speaker: You
+    text: ...Go. Take your nest and leave. I'm sorry.
+  - speaker: T-Rex
+    text: Thank you... Come closer. Let me see the face of the one who showed me
+      mercy.
+  - speaker: 
+    text: You step forward. Her eyes are not dying anymore.
+  - speaker: T-Rex
+    text: Mercy is a lovely thing. It is also a very good way to be eaten.
+  killLines:
+  - speaker: You
+    text: I'm sorry. I have to.
+  - speaker: T-Rex
+    text: Then remember... that I begged.
+  - speaker: 
+    text: You pull the trigger. The jungle goes silent.
+  - speaker: 
+    text: One mother is gone. Somewhere in the ferns, her nest is still waiting.
+  eatenTitle: YOU WERE EATEN
+  eatenSubtitle: Mercy has no place in this mission. The future is lost.
+  killedTitle: MISSION COMPLETE
+  killedSubtitle: The T-Rex is dead. Now find the eggs.
+  showEndCardOnKill: 0
+  onTRexKilled:
+    m_PersistentCalls:
+      m_Calls: []
+  onPlayerEaten:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!82 &1557506393
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1557506390}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1557506394
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1557506390}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -45.78359, y: 5.95118, z: 9.58888}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 617672080}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1577166733
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3198,6 +3549,7 @@ SceneRoots:
   - {fileID: 875754361}
   - {fileID: 979876332}
   - {fileID: 476209164}
+  - {fileID: 1557506394}
   - {fileID: 1553870956}
   - {fileID: 671534130}
   - {fileID: 1929484282}

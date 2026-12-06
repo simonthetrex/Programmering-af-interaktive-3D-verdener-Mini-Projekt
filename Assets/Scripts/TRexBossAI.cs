@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -32,6 +31,10 @@ public class TRexBossAI : MonoBehaviour
 
     [Header("Arena")]
     public float activationRange = 15f;
+
+    [Header("Death")]
+    [Tooltip("The slow-motion + visual novel sequence that plays when the T-Rex hits 0 health.")]
+    public TRexFinalPlea finalPlea;
 
     private BossState currentState = BossState.Waiting;
 
@@ -132,39 +135,37 @@ public class TRexBossAI : MonoBehaviour
         agent.SetDestination(player.position);
     }
 
-    
-private void UpdateAttacking()
-{
-    if (player == null)
-        return;
-
-    FacePlayer();
-
-    float distance = Vector3.Distance(
-        transform.position,
-        player.position
-    );
-
-    // Player has escaped the bite range
-    if (distance > attackRange + 2f)
+    private void UpdateAttacking()
     {
-        currentState = BossState.Chasing;
-        agent.isStopped = false;
-        return;
+        if (player == null)
+            return;
+
+        FacePlayer();
+
+        float distance = Vector3.Distance(
+            transform.position,
+            player.position
+        );
+
+        // Player has escaped the bite range
+        if (distance > attackRange + 2f)
+        {
+            currentState = BossState.Chasing;
+            agent.isStopped = false;
+            return;
+        }
+
+        attackTimer -= Time.deltaTime;
+
+        if (attackTimer <= 0f)
+        {
+            attackTimer = attackCooldown;
+
+            animator.SetTrigger("Bite");
+
+            DamagePlayer();
+        }
     }
-
-    attackTimer -= Time.deltaTime;
-
-    if (attackTimer <= 0f)
-    {
-        attackTimer = attackCooldown;
-
-        animator.SetTrigger("Bite");
-
-        DamagePlayer();
-    }
-}
-
 
     private void DamagePlayer()
     {
@@ -213,7 +214,36 @@ private void UpdateAttacking()
         currentState = BossState.Dead;
 
         agent.isStopped = true;
+        agent.ResetPath();
 
-        Debug.Log("T-REX DEFEATED!");
+        if (animator != null)
+            animator.SetFloat("Speed", 0f);
+
+        // From here on, the T-Rex is only "down", not truly dead.
+        // The player decides her fate in the visual novel.
+        if (finalPlea != null)
+            finalPlea.Begin();
+        else
+            Debug.LogWarning("TRexBossAI: no Final Plea assigned, so nothing plays on death.");
+    }
+
+    private bool quitting;
+
+    private void OnApplicationQuit()
+    {
+        quitting = true;
+    }
+
+    private void OnDestroy()
+    {
+        // Safety net: if something destroys the T-Rex the moment she hits 0 HP,
+        // Update() never gets to call Die(), so start the sequence from here.
+        if (quitting || !gameObject.scene.isLoaded) return; // ignore quit / scene reload
+        if (currentState == BossState.Dead) return;         // Die() already handled it
+
+        currentState = BossState.Dead;
+
+        if (finalPlea != null)
+            finalPlea.Begin();
     }
 }

@@ -397,6 +397,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1878807982231519911, guid: 8c8bbfe89af282d429a13f809f16da5d, type: 3}
+      propertyPath: weapons.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3570781462099013518, guid: 8c8bbfe89af282d429a13f809f16da5d, type: 3}
+      propertyPath: PlayerCamera
+      value: 
+      objectReference: {fileID: 544182559}
     - target: {fileID: 5386577178600579945, guid: 8c8bbfe89af282d429a13f809f16da5d, type: 3}
       propertyPath: ammo
       value: 0
@@ -408,6 +416,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8c8bbfe89af282d429a13f809f16da5d, type: 3}
+--- !u!114 &544182559 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3007930727815092910, guid: 8c8bbfe89af282d429a13f809f16da5d, type: 3}
+  m_PrefabInstance: {fileID: 544182558}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
 --- !u!1001 &661861030
 PrefabInstance:
   m_ObjectHideFlags: 0
