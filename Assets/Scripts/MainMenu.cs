@@ -66,6 +66,7 @@ public class MainMenu : MonoBehaviour
         Cursor.visible = true;
 
         BuildUI();
+        RunTimer.Stop();
     }
 
     private void Update()
@@ -115,6 +116,7 @@ public class MainMenu : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        RunTimer.Begin();
         SceneManager.LoadScene(firstLevelName);
     }
 

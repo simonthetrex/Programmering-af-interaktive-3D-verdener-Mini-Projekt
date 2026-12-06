@@ -36,6 +36,14 @@ public class TRexFinalPlea : MonoBehaviour
         }
     }
 
+    // near the top of the class
+    public static bool MotherIsDead { get; private set; }
+
+    private void Awake()
+    {
+        MotherIsDead = false;
+    }
+
     [Header("Timing")]
     public float slowDownDuration = 2f;
     public float fadeDuration = 1.5f;
@@ -63,14 +71,15 @@ public class TRexFinalPlea : MonoBehaviour
     public Line[] pleaLines = new Line[]
     {
         new Line("", "The giant collapses. Each breath comes slower than the last."),
-        new Line("T-Rex", "Wait... please. Look at me. Look at my eyes."),
+        new Line("T-Rex", "Wait... please. Look at me."),
+        new Line("T-Rex", "Look into my eyes."),
         new Line("T-Rex", "I can smell it on you. Metal, and fear. You are not from here, are you?"),
         new Line("You", "In my time, the birds changed. They turned back into... into you. Billions of them. They almost wiped us out."),
-        new Line("T-Rex", "Then your world is a cruel one. Mine is only warm sun, tall ferns, and the nest."),
+        new Line("T-Rex", "Then your world is a cruel one. Mine is only warm sun, tall ferns, and my babies."),
         new Line("T-Rex", "Those eggs are not weapons. They are my children. I have done nothing but be a mother."),
         new Line("T-Rex", "You are asking me to die for a future I will never see, and never chose."),
         new Line("T-Rex", "Lower your weapon. Let me live. I will take what is left of my nest far away from you. I swear it."),
-        new Line("", "Her eyes are wet. The weapon has never felt heavier."),
+        new Line("", "Her eyes are wet. The weapon has never felt heavier..."),
     };
 
     public string spareChoiceText = "Lower your weapon. Spare her.";
@@ -81,7 +90,7 @@ public class TRexFinalPlea : MonoBehaviour
         new Line("You", "...Go. Take your nest and leave. I'm sorry."),
         new Line("T-Rex", "Thank you... Come closer. Let me see the face of the one who showed me mercy."),
         new Line("", "You step forward. Her eyes are not dying anymore."),
-        new Line("T-Rex", "Mercy is a lovely thing. It is also a very good way to be eaten."),
+        new Line("T-Rex", "Mercy is a lovely thing. It is also a very good way to be eaten!"),
     };
 
     public Line[] killLines = new Line[]
@@ -89,7 +98,7 @@ public class TRexFinalPlea : MonoBehaviour
         new Line("You", "I'm sorry. I have to."),
         new Line("T-Rex", "Then remember... that I begged."),
         new Line("", "You pull the trigger. The jungle goes silent."),
-        new Line("", "One mother is gone. Somewhere in the ferns, her nest is still waiting."),
+        new Line("", "One mother is gone. Somewhere in the ferns, her nest is still waiting..."),
     };
 
     [Header("Endings")]
@@ -245,6 +254,7 @@ public class TRexFinalPlea : MonoBehaviour
         PlaySfx(gunshotClip);
         yield return WaitUnscaled(0.8f);
 
+        MotherIsDead = true;
         onTRexKilled.Invoke();
 
         if (showEndCardOnKill)
